@@ -201,6 +201,8 @@ h1{font:600 clamp(38px,6.4vw,88px)/1 var(--display);text-transform:uppercase;let
 .final-note{margin:26px 0 0;padding:0 0 0 18px;border-left:3px solid var(--accent);color:rgba(255,255,255,.88);font-size:16.5px;line-height:1.55}
 .final-note p{margin:0}
 .final-note cite{display:block;margin-top:12px;font:600 13.5px/1.3 var(--display);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.final-tel{display:inline-block;margin-top:16px;font:600 28px/1 var(--display);letter-spacing:.02em;color:#fff;text-decoration:none;border-bottom:2.5px solid var(--accent);padding-bottom:5px}
+.final-tel:hover{color:var(--accent)}
 .final-pic .chat{position:absolute;left:-14px;bottom:-26px;max-width:330px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
 @media(max-width:919px){.final-pic{max-width:400px}.final-pic .chat{position:static;max-width:none;margin-top:14px}}
 .bubble{margin:16px 0 4px auto;max-width:88%;background:var(--accent);color:#fff;padding:13px 15px;font-size:15px;line-height:1.5}
@@ -292,6 +294,7 @@ footer a{color:#555}
         <blockquote class="final-note">
           <p>Надеюсь на плодотворную совместную работу. Сначала покажу демо вашего сайта – увидите, как это будет выглядеть, и спокойно решите.</p>
           <cite>Андрей Захаров, веб-мастер</cite>
+          <a class="final-tel" href="tel:+79688673987">+7 (968) 867-39-87</a>
         </blockquote>
       </div>
     </div>
@@ -343,6 +346,13 @@ footer a{color:#555}
   const fp = $('finalPhoto');
   fp.src = 'assets/photo-2.jpg';
   fp.addEventListener('error', () => { fp.style.display = 'none'; }, { once: true });
+  // телефон в финале — берём из данных витрины и приводим к читаемому виду
+  const waNum = String((D.messengers || {}).whatsapp || '').replace(/\D/g, '');
+  const telEl = document.querySelector('.final-tel');
+  if (waNum && telEl) {
+    telEl.href = 'tel:+' + waNum;
+    telEl.textContent = waNum.replace(/^7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 ($1) $2-$3-$4');
+  }
   $('h1').innerHTML = D.h1 || 'Сначала демо.<br>Потом решение.';
   $('lead').textContent = D.lead || 'Соберу черновик вашего сайта ещё до нашего разговора – по карточке в Картах или описанию в мессенджере. Посмотрите результат и решите, брать ли меня в работу.';
   $('foot').textContent = `© ${new Date().getFullYear()} ${D.name}${D.city ? ', ' + D.city : ''}`;
